@@ -1,9 +1,10 @@
 import React from 'react';
+import { CircleDollarSign } from 'lucide-react';
 
 /** Cartão genérico. */
 export function Card({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <section className={`rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5 ${className}`}>
+    <section className={`surface-card p-4 sm:p-5 ${className}`}>
       {children}
     </section>
   );
@@ -15,12 +16,12 @@ export function StatCard({
 }: {
   label: string; valor: string; sub?: string; positivo?: boolean; negativo?: boolean;
 }) {
-  const cor = positivo ? 'text-emerald-400' : negativo ? 'text-rose-400' : 'text-slate-100';
+  const cor = positivo ? 'text-positive' : negativo ? 'text-negative' : '';
   return (
-    <Card className="p-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-400">{label}</p>
-      <p className={`mt-1 text-xl font-bold sm:text-2xl ${cor}`}>{valor}</p>
-      {sub && <p className="mt-1 text-xs text-slate-400">{sub}</p>}
+    <Card className="stat-panel generic-stat">
+      <div className="stat-topline"><span>{label}</span><span className={`stat-icon ${negativo ? 'rose' : 'mint'}`}><CircleDollarSign size={17} /></span></div>
+      <strong className={`stat-value ${cor}`}>{valor}</strong>
+      {sub && <div className="stat-foot"><span className="stat-foot-main">{sub}</span></div>}
     </Card>
   );
 }

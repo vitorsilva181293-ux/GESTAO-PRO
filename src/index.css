@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* First-run onboarding: explicit choice before creating any example data */
+.onboarding-shell { position: relative; display: flex; flex-direction: column; min-height: 100vh; overflow: hidden; padding: 0 clamp(22px,6vw,86px); background: radial-gradient(ellipse at 70% 25%, rgba(69,128,81,.13), transparent 36%), #080d0d; }
+.onboarding-orb { position: absolute; width: 380px; height: 380px; pointer-events: none; border-radius: 50%; filter: blur(90px); opacity: .13; }
+.orb-one { top: 10%; left: -280px; background: #4cb675; }.orb-two { right: -250px; bottom: 2%; background: #a6cf82; opacity: .08; }
+.onboarding-topbar { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; min-height: 78px; border-bottom: 1px solid rgba(43,57,49,.68); }
+.onboarding-brand { cursor: default; }
+.onboarding-save-status { display: inline-flex; align-items: center; gap: 8px; color: #95a39a; font-size: 10px; }
+.onboarding-save-status svg { color: #8fc49b; }
+.onboarding-content { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, .95fr) minmax(400px, .8fr); align-items: center; gap: clamp(50px,8vw,120px); width: min(100%, 1120px); flex: 1; margin: 0 auto; padding: 54px 0 64px; }
+.onboarding-intro { max-width: 520px; }
+.onboarding-kicker { display: flex; align-items: center; gap: 8px; color: #a4d5ae; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; }
+.onboarding-kicker > span { width: 6px; height: 6px; border-radius: 50%; background: #8ada9d; box-shadow: 0 0 10px rgba(138,218,157,.6); }
+.onboarding-kicker svg { margin-left: 2px; color: #a2d6a8; }
+.onboarding-intro h1 { margin: 21px 0 15px; color: #edf4ef; font: 750 clamp(36px,5vw,57px)/1.08 'Manrope',sans-serif; letter-spacing: -2.1px; }
+.onboarding-intro h1 span { color: #a1e1b1; }
+.onboarding-lead { max-width: 430px; margin: 0; color: #9ba9a0; font-size: 13px; line-height: 1.8; }
+.onboarding-highlights { display: grid; gap: 17px; margin-top: 36px; }
+.onboarding-highlights > div { display: flex; align-items: center; gap: 12px; }
+.highlight-icon { display: grid; place-items: center; width: 35px; height: 35px; flex: none; border: 1px solid #304037; border-radius: 11px; color: #a4d9af; background: rgba(42,76,51,.27); }
+.onboarding-highlights > div > span:last-child { display: grid; gap: 4px; }
+.onboarding-highlights strong { color: #d5e1d8; font-size: 11px; font-weight: 650; }
+.onboarding-highlights small { color: #829188; font-size: 9px; }
+.onboarding-choice-card { padding: 27px; border: 1px solid #2d3e34; border-radius: 18px; background: linear-gradient(150deg, rgba(19,29,23,.98), rgba(14,21,18,.99)); box-shadow: 0 22px 70px rgba(0,0,0,.26), inset 0 1px 0 rgba(206,242,212,.025); }
+.choice-card-overline { color: #89b895; font-size: 8px; font-weight: 700; letter-spacing: 1.4px; }
+.onboarding-choice-card h2 { margin: 8px 0 6px; color: #edf4ef; font: 700 19px/1.3 'Manrope',sans-serif; letter-spacing: -.4px; }
+.onboarding-choice-card > p { margin: 0 0 19px; color: #89978e; font-size: 10px; line-height: 1.6; }
+.start-option { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; border: 1px solid #2c3931; border-radius: 12px; color: inherit; background: rgba(10,16,13,.5); text-align: left; cursor: pointer; transition: .18s ease; }
+.start-option + .start-option { margin-top: 10px; }
+.start-option:hover { transform: translateY(-1px); border-color: #4b7756; background: rgba(29,48,34,.58); }
+.start-option:focus-visible { outline: 2px solid #89d59a; outline-offset: 3px; }
+.start-empty { border-color: rgba(107,183,123,.39); background: linear-gradient(110deg, rgba(48,92,55,.23), rgba(16,27,19,.45)); }
+.start-empty:hover { border-color: #79bd85; background: rgba(45,83,51,.36); }
+.start-option-icon { display: grid; place-items: center; width: 37px; height: 37px; flex: none; border: 1px solid #34443a; border-radius: 11px; color: #a2d9ad; background: #1b2b20; }
+.start-demo .start-option-icon { color: #b6c9a2; background: #222b20; }
+.start-option-copy { display: grid; min-width: 0; gap: 4px; }
+.start-option-copy strong { color: #e1ebe3; font-size: 11px; font-weight: 650; }
+.start-option-copy small { color: #9aa79e; font-size: 9px; }
+.start-option-copy em { color: #74857a; font-size: 8px; font-style: normal; }
+.start-option-arrow { display: grid; place-items: center; flex: none; margin-left: auto; color: #9bd3a5; }
+.onboarding-privacy { display: flex; align-items: flex-start; gap: 7px; margin-top: 16px; padding-top: 13px; border-top: 1px solid #26332c; color: #7f8d84; font-size: 9px; line-height: 1.5; }
+.onboarding-privacy svg { flex: none; color: #92bd95; }
+.onboarding-warning { display: flex; gap: 7px; margin-top: 11px; padding: 9px; border: 1px solid rgba(164,126,62,.25); border-radius: 8px; color: #d7bc86; background: rgba(117,84,35,.12); font-size: 9px; line-height: 1.5; }
+.onboarding-warning svg { flex: none; margin-top: 1px; }
+.onboarding-footer { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px; border-top: 1px solid rgba(43,57,49,.55); color: #69776e; font-size: 9px; }
+.onboarding-footer > span:first-child { color: #87968c; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.onboarding-footer i { width: 3px; height: 3px; border-radius: 50%; background: #536258; }
+@media (max-width: 850px) {
+  .onboarding-content { grid-template-columns: 1fr; gap: 34px; width: min(100%,540px); padding: 42px 0; }
+  .onboarding-intro { max-width: none; }
+  .onboarding-intro h1 { margin-top: 15px; font-size: 43px; }
+  .onboarding-highlights { grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 23px; }
+  .onboarding-highlights > div { align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .onboarding-shell { padding: 0 17px; }
+  .onboarding-topbar { min-height: 64px; }
+  .onboarding-save-status { font-size: 9px; }
+  .onboarding-content { gap: 24px; padding: 32px 0; }
+  .onboarding-intro h1 { font-size: 36px; letter-spacing: -1.4px; }
+  .onboarding-lead { font-size: 11px; line-height: 1.65; }
+  .onboarding-highlights { grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
+  .onboarding-highlights small { font-size: 8px; }
+  .onboarding-choice-card { padding: 19px 15px; border-radius: 15px; }
+  .onboarding-choice-card h2 { font-size: 17px; }
+  .start-option { gap: 9px; padding: 11px 9px; }
+  .start-option-icon { width: 32px; height: 32px; }
+  .start-option-copy small { font-size: 8px; }
+  .onboarding-footer { font-size: 8px; }
+}

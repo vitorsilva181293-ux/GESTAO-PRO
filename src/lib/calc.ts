@@ -48,15 +48,19 @@ export function roi(g: Gestao, registros: Registro[]): number {
  * limitado entre 0% e 100%. Sem crescimento, fica em 0%.
  * Retorna FRAÇÃO (0–1).
  */
-export function progressoMeta(g: Gestao, registros: Registro[]): number {
+export function progressoMetaDaBanca(g: Gestao, banca: number): number {
   const inicial = safeNumber(g.saldoInicial);
   const necessaria = bancaNecessaria(g);
-  const real = bancaReal(g, registros);
+  const saldo = safeNumber(banca);
   const denominador = necessaria - inicial;
   if (denominador <= 0) return 0;
-  const p = (real - inicial) / denominador;
+  const p = (saldo - inicial) / denominador;
   if (!Number.isFinite(p)) return 0;
   return Math.min(1, Math.max(0, p));
+}
+
+export function progressoMeta(g: Gestao, registros: Registro[]): number {
+  return progressoMetaDaBanca(g, bancaReal(g, registros));
 }
 
 /** Distância (R$) que falta para a meta. Negativo = meta ultrapassada. */
@@ -123,8 +127,9 @@ export function serieProjetada(g: Gestao, registros: Registro[]): PontoSerie[] {
   const dias = Math.max(1, ord.length);
   const media = lucroTotal(ord) / dias;
   let saldo = safeNumber(g.saldoInicial);
-  return ord.map((r) => {
-    saldo += media;
+  return ord.map((r, i) => {
+    // O último ponto coincide exatamente com a banca real; evita drift binário de centavos.
+    saldo = i === ord.length - 1 ? bancaReal(g, ord) : saldo + media;
     return { data: r.data, banca: saldo };
   });
 }
