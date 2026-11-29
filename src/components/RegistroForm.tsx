@@ -25,7 +25,7 @@ export function RegistroForm({
   const [data, setData] = useState(registro?.data ?? hojeISO());
   const [saldoFinal, setSaldoFinal] = useState('');
   const [resultado, setResultado] = useState(registro ? String(registro.resultadoReal) : '');
-  const [editadoManual, setEditadoManual] = useState(Boolean(registro));
+  const [editadoManual, setEditadoManual] = useState(false);
   const [observacao, setObservacao] = useState(registro?.observacao ?? '');
   const [erro, setErro] = useState('');
 
@@ -34,14 +34,14 @@ export function RegistroForm({
     [gestao, registros, data, registro?.id],
   );
 
-  // Ao trocar a data (novo registro), recalcula a partir do saldo final informado.
+  // Recalcula o resultado sempre que a banca anterior mudar (por exemplo, ao trocar a data).
+  // Se o usuário ajustou o resultado manualmente, esse valor prevalece.
   useEffect(() => {
-    if (!registro && saldoFinal !== '') {
+    if (!editadoManual && saldoFinal !== '') {
       const sf = Number(saldoFinal.replace(',', '.'));
       if (Number.isFinite(sf)) setResultado(String(sf - anterior));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data]);
+  }, [anterior, editadoManual, saldoFinal]);
 
   function aoDigitarSaldoFinal(v: string) {
     setSaldoFinal(v);
